@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'little_lemon/css/login.css' %}">
+<section>
+<div class="login-container">
+    <h2>Add New Member</h2>
+    
+    <form method="POST" class="login-form">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+        
+        <button type="submit" class="btn-submit">Login</button>
+    </form>
+</div>    
+</section>
+
+{% endblock %}

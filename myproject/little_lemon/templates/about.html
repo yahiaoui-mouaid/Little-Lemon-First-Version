@@ -1,0 +1,37 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+
+{% block content %}
+    <link rel="stylesheet" href="{% static 'little_lemon/css/about.css' %}">
+
+    <div class="container">
+        <div class="about-card">
+            <h1 class="restaurant-name">{{ name }}</h1>
+            <p class="tagline">Come as a guest, leave as a friend.</p>
+            <div class="divider"></div>
+            
+            <p class="about-text">{{ Aboutus }}</p>
+            
+            <div class="contact-section">
+                <h3>Get in Touch</h3>
+                
+                <div class="contact-item">
+                    <span class="contact-label">Email:</span>
+                    <span class="contact-value">
+                        <a href="mailto:{{ Email }}">{{ Email }}</a>
+                    </span>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="contact-label">Phone:</span>
+                    <span class="contact-value">{{ Phone }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Thank you for being part of our story.</p>
+        </div>
+    </div>
+{% endblock %}

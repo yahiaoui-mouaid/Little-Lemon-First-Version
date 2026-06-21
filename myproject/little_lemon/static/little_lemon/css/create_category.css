@@ -1,0 +1,210 @@
+/* ── CSS Variables ── */
+:root {
+    --bg-body: #f4f7f6;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --border-color: #d1e7dd;
+    --accent: #2e7d32;
+    --accent-hover: #1b5e20;
+    --accent-light: #e8f5e9;
+    --input-bg: #ffffff;
+    --input-border: #c8e6c9;
+    --shadow: rgba(46, 125, 50, 0.08);
+    --radius: 14px;
+    --transition: all 0.25s ease;
+}
+
+/* ── System Dark Mode ── */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --bg-body: #121212;
+        --bg-card: #1e1e1e;
+        --text-primary: #e0e0e0;
+        --text-secondary: #a0a0a0;
+        --border-color: #2e4a32;
+        --accent: #66bb6a;
+        --accent-hover: #81c784;
+        --accent-light: #1b3a1c;
+        --input-bg: #2a2a2a;
+        --input-border: #3a5c40;
+        --shadow: rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ── Manual Dark Mode Override ── */
+[data-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --border-color: #2e4a32;
+    --accent: #66bb6a;
+    --accent-hover: #81c784;
+    --accent-light: #1b3a1c;
+    --input-bg: #2a2a2a;
+    --input-border: #3a5c40;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ── Base ── */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    transition: var(--transition);
+}
+
+/* ── Two-Column Layout ── */
+.category-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    align-items: start;
+}
+
+/* ── Cards ── */
+.category-form-card,
+.category-list-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px var(--shadow);
+    transition: var(--transition);
+}
+
+.category-form-card h2,
+.category-list-card h2 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+}
+
+/* ── Form Fields (as_p output) ── */
+.category-form-card form p {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.category-form-card label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.category-form-card input[type="text"],
+.category-form-card input[type="number"],
+.category-form-card input[type="email"],
+.category-form-card textarea,
+.category-form-card select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background-color: var(--input-bg);
+    border: 2px solid var(--input-border);
+    border-radius: 8px;
+    outline: none;
+    transition: var(--transition);
+    box-sizing: border-box;
+}
+
+.category-form-card input:focus,
+.category-form-card textarea:focus,
+.category-form-card select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+/* ── Errors ── */
+.category-form-card .errorlist {
+    margin: 0.25rem 0 0 0;
+    padding: 0;
+    list-style: none;
+    color: #e53935;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ── Submit Button ── */
+.category-form-card button[type="submit"] {
+    width: 100%;
+    padding: 0.9rem;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+.category-form-card button[type="submit"]:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(46, 125, 50, 0.35);
+}
+
+/* ── Category Tags ── */
+.category-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background-color: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.category-tag:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+.empty-state {
+    color: var(--text-secondary);
+    font-style: italic;
+    text-align: center;
+    width: 100%;
+}
+
+.category-count {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .category-layout {
+        grid-template-columns: 1fr;
+        margin: 1.5rem auto;
+    }
+    
+    .category-form-card,
+    .category-list-card {
+        padding: 1.5rem;
+    }
+}

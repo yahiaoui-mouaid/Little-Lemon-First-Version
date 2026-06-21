@@ -1,0 +1,174 @@
+/* home.css - Little Lemon Homepage */
+
+/* ── Variables ── */
+:root {
+    --bg-body: #f6f8f7;
+    --bg-card: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --accent: #2e7d32;
+    --accent-light: #e8f5e9;
+    --accent-hover: #1b5e20;
+    --border: #d1e7dd;
+    --shadow: rgba(46, 125, 50, 0.08);
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+/* ── System Dark Mode (fallback if no manual toggle) ── */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --bg-body: #121212;
+        --bg-card: #1e1e1e;
+        --text-primary: #e8e8e8;
+        --text-secondary: #a0a0a0;
+        --accent: #66bb6a;
+        --accent-light: #1b3a1c;
+        --accent-hover: #81c784;
+        --border: #2e4a32;
+        --shadow: rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* ── Manual Override ── */
+[data-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --text-primary: #e8e8e8;
+    --text-secondary: #a0a0a0;
+    --accent: #66bb6a;
+    --accent-light: #1b3a1c;
+    --accent-hover: #81c784;
+    --border: #2e4a32;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ── Base ── */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+/* ── Layout ── */
+.home-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ── Hero ── */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px var(--shadow);
+    transition: var(--transition);
+}
+
+.lemon-icon {
+    display: block;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 2px 4px rgba(46, 125, 50, 0.2));
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+}
+
+.tagline {
+    margin-top: 0.75rem;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ── Intro ── */
+.intro {
+    margin-top: 2rem;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.intro p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 2rem 0;
+}
+
+/* ── Buttons ── */
+.cta-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.35);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-light);
+    transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .cta-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

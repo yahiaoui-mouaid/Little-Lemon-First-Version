@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<link rel="stylesheet" href="{% static 'little_lemon/css/menu.css' %}">
+
+
+<div class="menu-container">
+
+
+    <section class="menu-list">
+    <h1>Today's Menu</h1>
+    <p class="menu-date">{{ menu_date|default:"Fresh & Local" }}</p>
+        {% if items %}
+        <div class="menu-category">
+            <ul>
+                {% for item in items %}
+                <li class="menu-item">
+                    <div class="item-info">
+                        <span class="item-category">{{ item.category }}</span>
+                        <span class="item-name">{{ item.name }}</span>
+                        <a href="{% url 'onedish' item.id %}" class="view-link">View Details</a>
+                        <span class="item-desc">{{ item.description }}</span>
+                    </div>
+                    <span class="item-price">${{ item.price }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% else %}
+        <div class="menu-category">
+            <ul>
+                <li class="menu-item empty">Menu coming soon.</li>
+            </ul>
+        </div>
+        {%endif%}
+    </section>
+</div>
+
+{% endblock %}

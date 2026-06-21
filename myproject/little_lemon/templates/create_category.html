@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'little_lemon/css/create_category.css' %}">
+
+<div class="category-layout">
+    
+    <!-- Form Card -->
+    <div class="category-form-card">
+        <h2>Add a New Category</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Category</button>
+        </form>
+    </div>
+
+    <!-- Categories List Card -->
+    <div class="category-list-card">
+        <h2>Our Categories</h2>
+        
+        <div class="category-tags">
+            {% for category in categories %}
+                <span class="category-tag">{{ category.name }}</span>
+            {% empty %}
+                <p class="empty-state">No categories yet.</p>
+            {% endfor %}
+        </div>
+        
+        <p class="category-count">{{ categories|length }} total</p>
+    </div>
+
+</div>
+{% endblock %}

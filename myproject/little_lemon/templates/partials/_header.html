@@ -1,0 +1,220 @@
+<style>
+  /* CSS Variables for theming */
+  :root {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #ffffff;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4a4a6a;
+    --accent: #4B6B33;
+    --accent-hover: #4B6B33;
+    --nav-bg: #4B6B33;
+    --nav-text: #eaeaea;
+    --shadow: rgba(0,0,0,0.1);
+    --transition-speed: 0.3s;
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #193316;
+    --bg-secondary: #1a1a2e;
+    --text-primary: #eaeaea;
+    --text-secondary: #b8b8d1;
+    --accent: #4B6B33;
+    --accent-hover: #4B6B33;
+    --nav-bg: #0b240d;
+    --nav-text: #eaeaea;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  /* Apply theme to body */
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .navbar {
+    background-color: var(--nav-bg);
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    transition: background-color var(--transition-speed);
+  }
+
+  .nav-brand {
+    color: #F5F5DC;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-links a:hover {
+    color: #f8f8f8;
+    background-color: rgba(233, 69, 96, 0.1);
+  }
+
+  .nav-links a.active {
+    color: #00ff22b7;
+    background-color: rgba(4, 20, 3, 0.185);
+  }
+
+  /* Toggle Button Styles */
+  .theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(96, 233, 69, 0.3);
+    border-radius: 50px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 1.5rem;
+    transition: all 0.3s ease;
+    color: var(--nav-text);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .theme-toggle:hover {
+    border-color: #00ff22b7;
+    background: rgba(69, 233, 96, 0.15);
+    transform: scale(1.1);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+
+  .theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+  }
+
+  .theme-toggle .sun-icon {
+    position: absolute;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  .theme-toggle .moon-icon {
+    position: absolute;
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  /* When dark mode is active, show sun icon */
+  [data-theme="dark"] .theme-toggle .sun-icon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+
+  [data-theme="dark"] .theme-toggle .moon-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .navbar {
+      padding: 0 1rem;
+    }
+    .nav-links {
+      gap: 1rem;
+    }
+    .theme-toggle {
+      margin-left: 0.5rem;
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>
+
+<nav class="navbar">
+  <a href="/" class="nav-brand">Little Lemon</a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/members">Members</a></li>
+    <li><a href="/menu">Menu</a></li>
+    <li><a href="/newdish">New Dish</a></li>
+    <li><a href="/newcategory">New Category</a></li>
+    <li><a href="/login">New Member</a></li>
+    <li><a href="/about">About</a></li>
+    <li>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="moon-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="sun-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<script>
+  // Theme Toggle Logic
+  const themeToggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  
+  // Check for saved theme preference or default to light
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  html.setAttribute('data-theme', currentTheme);
+
+  // Toggle function
+  function toggleTheme() {
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  }
+
+  // Event listener
+  themeToggle.addEventListener('click', toggleTheme);
+
+  // Highlight the current page based on URL
+  let currentPage = window.location.pathname.split('/').pop();
+  
+  // If we're at the root (pathname is "/" or empty), treat it as home
+  if (!currentPage || currentPage === '') {
+    currentPage = '/';
+  }
+  
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === currentPage) {
+      link.classList.add('active');
+    }
+  });
+</script>
+
+
+

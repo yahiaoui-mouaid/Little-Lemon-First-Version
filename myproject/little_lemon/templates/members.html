@@ -1,0 +1,40 @@
+{% extends 'base.html' %} 
+{% load static %}
+{% block content %}
+    <link rel="stylesheet" href="{% static 'little_lemon/css/members.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    {% if users %}
+    <section class="featured" id="menu">
+        
+        <h2>Our Members: {{ users|length }}</h2>
+        <div class="menu-grid">
+            {% for user in users %}
+                <div class="menu-item">
+                    <div class="menu-item-content">
+                        <h3>{{ user.username|title }}</h3>
+                        <p>{{ user.email }}</p>
+                        <p>
+                            {% if user.phone %}
+                                {{ user.phone }}
+                            {% else %}
+                                <em>No phone on file</em>
+                            {% endif %}
+                        </p>
+                        <span class="price">{{ user.get_country_display|default:"Unknown Location" }}</span>
+                        <span class="meta">Joined {{ user.date_joined|date:"F d, Y" }}</span>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="menu-item empty-state">
+                    <div class="menu-item-content">
+                        <h3>No Members Yet</h3>
+                        <p>No registered users to display.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <h2>We Have No Members!</h2>
+        {%endif%}
+    </section>
+{% endblock %}

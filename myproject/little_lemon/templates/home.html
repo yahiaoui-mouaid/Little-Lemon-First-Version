@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'little_lemon/css/home.css' %}">
+
+<div class="home-container">
+    <section class="hero">
+        <span class="lemon-icon">🍋</span>
+        <h1>Little Lemon</h1>
+        <p class="tagline">Fresh &bull; Authentic &bull; Mediterranean</p>
+    </section>
+
+    <section class="intro">
+        <p>
+            Welcome to Little Lemon. We bring you sun-ripened ingredients, 
+            time-honored recipes, and a warm atmosphere that feels like home.
+        </p>
+        <div class="cta-group">
+            <a href="{% url 'newcategory' %}" class="btn btn-primary">Manage Categories</a>
+            <a href="{% url 'menu' %}" class="btn btn-secondary">View Menu</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
